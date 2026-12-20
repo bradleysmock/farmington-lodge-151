@@ -1,9 +1,14 @@
 {
+  "seo": {
+    "title": "Farmington Masonic Lodge No. 151 | Farmington, Michigan",
+    "description": "Farmington Masonic Lodge No. 151 has met in Farmington, Michigan since 1865. Learn about membership, our monthly meeting, and community events near Farmington Hills."
+  },
   "hero": {
     "eyebrow": "A blue lodge in Farmington, Michigan",
     "heading": "Good men, made better.",
     "text": "We are neighbors from many backgrounds and faiths who meet to improve ourselves, support one another, and serve our community.",
-    "photo": "/media/151Lodge.jpg"
+    "photo": "/media/151Lodge.jpg",
+    "photo_alt": "The Farmington Masonic Temple, a red-brick building from 1876 on Farmington Road in downtown Farmington, Michigan"
   },
   "visit": [
     {

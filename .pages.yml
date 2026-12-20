@@ -13,6 +13,13 @@ content:
     path: content/site.json
     format: json
     fields:
+      - name: seo
+        label: Search results
+        description: How the site appears in Google and when a link is shared.
+        type: object
+        fields:
+          - { name: title, label: Page title, description: "About 60 characters. Keep the lodge name and \"Michigan\" in it.", type: string }
+          - { name: description, label: Summary, description: About 155 characters. Shown under the title in search results., type: text }
       - name: hero
         label: Top of the page
         type: object
@@ -21,6 +28,7 @@ content:
           - { name: heading, label: Main title, type: string }
           - { name: text, label: Intro paragraph, type: text }
           - { name: photo, label: Photo, type: image }
+          - { name: photo_alt, label: Photo description, description: What the photo shows, for search engines and screen readers., type: string }
       - name: visit
         label: First visit details
         description: When, what to wear, and so on.
@@ -50,6 +58,7 @@ content:
           - { name: title, label: Title, type: string }
           - { name: text, label: Short description, type: text }
           - { name: photo, label: Photo, type: image }
+          - { name: photo_alt, label: Photo description, description: What the photo shows, for search engines and screen readers., type: string }
       - name: eligibility
         label: Who can petition
         type: object
