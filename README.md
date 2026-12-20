@@ -6,7 +6,8 @@
 | `media/` | Uploaded photos. |
 | `.pages.yml` | Tells Pages CMS which fields editors see. |
 | `template.html` | Layout and styling. Developer-only. |
-| `build.mjs` | Fills the template from `site.json` into `dist/index.html`. |
+| `build.mjs` | Fills the template from `site.json` into `dist/index.html`, and writes `robots.txt` and `sitemap.xml`. The site's address is set once here (`SITE_URL`). |
+| `static/` | Optional. Files copied as-is to the site root, such as a Google or Bing verification file. |
 | `.github/workflows/deploy.yml` | Builds and publishes to GitHub Pages on every push to `main`. |
 
 ## Local preview
