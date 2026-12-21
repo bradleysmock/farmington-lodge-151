@@ -59,6 +59,20 @@ content:
           - { name: text, label: Short description, type: text }
           - { name: photo, label: Photo, type: image }
           - { name: photo_alt, label: Photo description, description: What the photo shows, for search engines and screen readers., type: string }
+      - name: events
+        label: Upcoming events
+        description: Public events only. Each one shows on the page and in Google until its date has passed. With none listed, the section is hidden.
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Event name, type: string, description: "e.g. Pancake breakfast" }
+          - { name: date, label: Date, type: date }
+          - { name: end_date, label: Last day, type: date, description: Only for events that run over several days. }
+          - { name: start, label: Starts at, type: string, description: "e.g. 8 am or 6:30 pm" }
+          - { name: end, label: Ends at, type: string, description: "e.g. 11 am. Optional." }
+          - { name: text, label: Description, type: text, description: "What it is, cost, and who is welcome." }
+          - { name: photo, label: Photo, type: image }
+          - { name: photo_alt, label: Photo description, description: What the photo shows, for search engines and screen readers., type: string }
       - name: eligibility
         label: Who can petition
         type: object

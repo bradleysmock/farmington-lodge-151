@@ -118,6 +118,11 @@ section { padding-block: 80px; }
 .item { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .photo { aspect-ratio: 4/3; max-width: 100%; background: var(--panel); border: 1px dashed var(--line); border-radius: 4px; display: grid; place-items: center; color: var(--muted); font-size: .8rem; text-align: center; padding: 10px; }
 .item p { color: var(--muted); font-size: .98rem; }
+.events { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.event { display: grid; grid-template-columns: minmax(12rem, 1fr) 2fr; grid-template-rows: auto 1fr; gap: 6px 32px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.event time { font-weight: 700; color: var(--blue); grid-row: 1 / span 2; }
+.event p { color: var(--muted); grid-column: 2; }
+.event h3 { grid-column: 2; grid-row: 1; }
 
 /* FAQ */
 .faq-section { background: var(--panel); }
@@ -158,6 +163,8 @@ footer a { color: var(--on-blue); }
   nav ul { gap: 14px; }
   nav li.hide-sm { display: none; }
   .steps, .community { grid-template-columns: 1fr; }
+  .event { grid-template-columns: 1fr; }
+  .event time, .event h3, .event p { grid-column: 1; grid-row: auto; }
   section { padding-block: 56px; }
   .hero .wrap { padding-block: 48px; }
 }
@@ -183,6 +190,7 @@ footer a { color: var(--on-blue); }
         <li class="hide-sm"><a href="#about">About</a></li>
         <li class="hide-sm"><a href="#join">Joining</a></li>
         <li class="hide-sm"><a href="#community">Community</a></li>
+        {{#if upcoming}}<li class="hide-sm"><a href="#events">Events</a></li>{{/if}}
         <li class="hide-sm"><a href="#faq">FAQ</a></li>
         <li><a class="btn btn-gold" href="#contact">Ask About Membership</a></li>
       </ul>
@@ -264,6 +272,18 @@ footer a { color: var(--on-blue); }
         {{/each}}</div>
     </div>
   </section>
+
+  {{#if upcoming}}<section id="events" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Open to the public</p>
+        <h2>Upcoming events</h2>
+      </div>
+      <ul class="events">
+        {{#each upcoming}}<li class="event"><time datetime="{{startIso}}">{{when}}</time><h3>{{title}}</h3><p>{{text}}</p></li>
+        {{/each}}</ul>
+    </div>
+  </section>{{/if}}
 
   <section class="faq-section" id="faq">
     <div class="wrap">
